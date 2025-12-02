@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+     <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <title>catalogue</title>
+</head>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+  --dark-blue:#0b1957;
+  --blue:#6abce9;
+  --light-blue:#d1e8ff;
+  --white:#fff;
+}
+
+@font-face {
+    font-family: 'Montreal Bold';
+    src: url('font\ Montreal\ Bold.otf') format('truetype');
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: sans-serif;
+    background-color: powderblue;
+}
+
+/* Book */
+.book {
+    position: relative;
+    width: 350px;
+    height: 500px;
+    transition: transform 0.5s;
+}
+
+.paper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    perspective: 1500px;
+
+}
+
+.front,
+.back {
+    background-color: white;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left;
+    transition: transform 0.5s;
+}
+
+.front {
+    z-index: 1;
+    backface-visibility: hidden;
+    border-left: 3px solid powderblue;
+}
+
+.back {
+    z-index: 0;
+}
+
+.front-content,
+.back-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-content {
+    transform: rotateY(180deg)
+}
+
+/* Paper flip effect */
+.flipped .front,
+.flipped .back {
+    transform: rotateY(-180deg);
+}
+
+/* Controller Buttons */
+button {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 40px;
+    color: var(--dark-blue);
+    margin: 10px;
+    transition: transform 0.5s;
+}
+
+button:focus {
+    outline: none;
+}
+
+#prev-btn .fa-angles-right        {transform: rotateY(180deg);}
+
+
+
+img {
+    font-size: 50px;
+    color: gray;
+}
+
+/* Paper stack order */
+#p1 {
+    z-index: 11;
+}
+
+#f1 {background: var(--dark-blue);
+    display: flex;
+    flex-direction: column;
+    align-items: center;}
+
+#f1 img     {width: 300px;
+                height: 200px;}
+
+#f1 h2          {color: var(--white);}
+
+#b1            {display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;}
+#b1 img     {width: 200px;
+            height: 160px;
+            border-radius: 15px;
+            border: 3px solid var(--dark-blue);}
+
+#p2 {
+    z-index: 10;
+}
+
+#f2 {background: var(--blue);
+    padding: 5%;
+    align-items: flex-start ;
+    display: flex;
+    flex-direction: column;}
+
+#f2 h1      {height: 60px;}
+
+#f2 p           {height: 120px;}
+
+#b2 {background: var(--white);
+    display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;}
+
+#b2 img     {width: 200px;
+            height: 160px;
+            border-radius: 15px;
+            border: 3px solid var(--dark-blue);}
+
+#p3 {
+    z-index: 9;
+}
+
+#f3 {background: var(--blue);
+    padding: 5%;
+    align-items: flex-start ;
+    display: flex;
+    flex-direction: column;}
+
+#f3 h1      {height: 60px;}
+
+#f3 p           {height: 120px;}
+
+#b3 {background: var(--white);
+    display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;}
+
+#b3 img     {width: 200px;
+            height: 160px;
+            border-radius: 15px;
+            border: 3px solid var(--dark-blue);}
+
+#p4 {
+    z-index: 8;
+}
+
+#f4 {background: var(--blue);
+    padding: 5%;
+    align-items: flex-start ;
+    display: flex;
+    flex-direction: column;}
+
+#f4 h1      {height: 80px;}
+
+#f4 p           {height: 120px;}
+
+#b4 {background: #b0c887;
+    display: flex;
+                flex-direction: column;
+                justify-content: space-evenly;}
+
+#b4 img     {width: 200px;
+            height: 160px;
+            border-radius: 15px;
+            border: 3px solid var(--dark-blue);}
+
+
+
+</style>
+<body>
+    <!-- Previous Button -->
+    <button id="prev-btn">
+        <i class="fa-solid fa-angles-right"></i>
+    </button>
+
+
+    <!-- Book -->
+    <div id="book" class="book">
+        <!-- Paper 1 -->
+        <div id="p1" class="paper">
+            <div class="front">
+                <div id="f1" class="front-content">
+                    <img src="img/comb_logo.png" alt="">
+                    <h2>Product Catalogue</h2>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b1" class="back-content">
+                    <img src="img/1.jpg" alt="">
+                    <img src="img/5.jpg" alt="">
+                </div>
+            </div>
+        </div>
+        <!-- Paper 2 -->
+        <div id="p2" class="paper">
+            <div class="front">
+                <div id="f2" class="front-content">
+      <h1>Exhaust gaskets</h1>
+      <p>These are made to create a tight seal between 
+        exhaust components, which stops gas leaks and 
+        increases system performance.</p>
+        <h1>Manifold gaskets</h1>
+      <p>Robust sealing materials that guard against exhaust 
+        leaks and preserve engine performance even in the most 
+        adverse circumstances.</p>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b2" class="back-content">
+                    <img src="img/3.jpg" alt="">
+                    <img src="img/6.jpg" alt="">
+                </div>
+            </div>
+        </div>
+        <!-- Paper 3 -->
+        <div id="p3" class="paper">
+            <div class="front">
+                <div id="f3" class="front-content">
+                    <h1>Conical Gaskets</h1>
+      <p>Specifically designed to ensure a tight fit between 
+        exhaust pipes, these gaskets guarantee no leaks and 
+        little vibration.</p>
+        <h1>Exhaust Flanges</h1>
+      <p>Long-lasting, sturdy, corrosion-resistant flanges \
+        that produce dependable joints in exhaust systems.</p>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b3" class="back-content">
+                    <img src="img/7.jpg" alt="">
+                    <img src="img/9.jpg" alt="">
+                </div>
+            </div>
+        </div>
+        <!-- Paper 4 -->
+        <div id="p4" class="paper">
+            <div class="front">
+                <div id="f4" class="front-content">
+                    <h1>Exhaust Clamps</h1>
+      <p>These are made to create a tight seal between 
+        exhaust components, which stops gas leaks and 
+        increases system performance.</p>
+        <h1>Exhaust Rubber Mountings</h1>
+      <p>Premium rubber mounts that shield the system from 
+        excessive wear, absorb vibrations, and lower noise.</p>
+                </div>
+            </div>
+            <div class="back">
+                <div id="b4" class="back-content">
+                    <h1>4</h1>
+                </div>
+            </div>
+        </div>
+         
+    
+         
+    </div>
+
+    <!-- Next Button -->
+    <button id="next-btn">
+        <i class="fa-solid fa-angles-right"></i>
+    </button>
+    <script>
+        // References to DOM Elements
+const prevBtn = document.querySelector("#prev-btn");
+const nextBtn = document.querySelector("#next-btn");
+const book = document.querySelector("#book");
+
+const paper1 = document.querySelector("#p1");
+const paper2 = document.querySelector("#p2");
+const paper3 = document.querySelector("#p3");
+const paper4 = document.querySelector("#p4");
+
+
+// Event Listener
+prevBtn.addEventListener("click", goPrevPage);
+nextBtn.addEventListener("click", goNextPage);
+
+// Business Logic
+let currentLocation = 1;
+let numOfPapers = 5;
+let maxLocation = numOfPapers + 1;
+
+function openBook() {
+    book.style.transform = "translateX(50%)";
+    prevBtn.style.transform = "translateX(-180px)";
+    nextBtn.style.transform = "translateX(180px)";
+}
+
+function closeBook(isAtBeginning) {
+    if(isAtBeginning) {
+        book.style.transform = "translateX(0%)";
+    } else {
+        book.style.transform = "translateX(100%)";
+    }
+    
+    prevBtn.style.transform = "translateX(0px)";
+    nextBtn.style.transform = "translateX(0px)";
+}
+
+function goNextPage() {
+    if(currentLocation < maxLocation) {
+        switch(currentLocation) {
+            case 1:
+                openBook();
+                paper1.classList.add("flipped");
+                paper1.style.zIndex = 1;
+                break;
+            case 2:
+                paper2.classList.add("flipped");
+                paper2.style.zIndex = 2;
+                break;
+            case 3:
+                paper3.classList.add("flipped");
+                paper3.style.zIndex = 3;
+                break;
+            
+            default:
+                throw new Error("unkown state");
+        }
+        currentLocation++;
+    }
+}
+
+function goPrevPage() {
+    if(currentLocation > 1) {
+        switch(currentLocation) {
+            case 2:
+                closeBook(true);
+                paper1.classList.remove("flipped");
+                paper1.style.zIndex = 11;
+                break;
+            case 3:
+                paper2.classList.remove("flipped");
+                paper2.style.zIndex = 10;
+                break;
+            case 4:
+                paper3.classList.remove("flipped");
+                paper3.style.zIndex = 9;
+                break;
+            case 5:
+                paper4.classList.remove("flipped");
+                paper4.style.zIndex = 8;
+                break;
+            case 6:
+                paper5.classList.remove("flipped");
+                paper5.style.zIndex = 7;
+                break;
+            case 7:
+                paper6.classList.remove("flipped");
+                paper6.style.zIndex = 6;
+                break;
+            case 8:
+                paper7.classList.remove("flipped");
+                paper7.style.zIndex = 5;
+                break;
+            case 9:
+                paper8.classList.remove("flipped");
+                paper8.style.zIndex = 4;
+                break;
+            case 10:
+                paper9.classList.remove("flipped");
+                paper9.style.zIndex = 3;
+                break;
+            case 11:
+                paper10.classList.remove("flipped");
+                paper10.style.zIndex = 2;
+                break;
+            case 12:
+                openBook();
+                paper11.classList.remove("flipped");
+                paper11.style.zIndex = 1;
+                break;
+            
+            
+            
+            
+            default:
+                throw new Error("unkown state");
+        }
+
+        currentLocation--;
+    }
+}
+    </script>
+    <script>
+        let play = document.getElementById("next-btn");
+            function playMusic() {
+                let audio = new Audio("paper-3.mp3");
+                audio.play()
+            }
+            play.addEventListener("click", playMusic);
+    </script>
+    <script>
+        let play1 = document.getElementById("prev-btn");
+            function playMusic() {
+                let audio = new Audio("paper-3.mp3");
+                audio.play()
+            }
+            play1.addEventListener("click", playMusic);
+    </script>
+      <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+      <script>
+        AOS.init();
+      </script>
+</body>
+</html>
